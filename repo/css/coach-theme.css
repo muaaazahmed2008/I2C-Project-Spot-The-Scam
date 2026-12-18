@@ -1,0 +1,37 @@
+/* Shared additions use the captured lab's semantic palette. */
+:root{--coach-accent:oklch(.78 .13 185);--coach-success:oklch(.76 .17 155);--coach-review:oklch(.73 .16 25);--coach-shadow:0 8px 25px color-mix(in oklab,var(--bg) 45%,transparent)}
+.ai-guide{display:flex;align-items:center;gap:18px;margin:0 0 22px;padding:12px 0;border-bottom:1px solid var(--pg-line,var(--line));min-width:0}
+.ai-guide img{width:112px;height:132px;object-fit:contain;flex:none;animation:scout-float 4s ease-in-out infinite}
+.ai-guide h3{font-size:1.6rem;margin:4px 0 8px;letter-spacing:0}
+.ai-guide p{color:var(--mute);margin:0;max-width:52ch}
+.ai-guide .pg-bot-label{color:var(--coach-accent)}
+.ai-coach{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.ai-coach summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;font-weight:700;color:var(--ink)}
+.ai-coach summary::-webkit-details-marker{display:none}
+.ai-coach summary img{width:48px;height:56px;object-fit:contain}
+.ai-coach summary small{display:block;font-size:.75rem;color:var(--mute);font-weight:500}
+.ai-coach summary .ai-chevron{margin-left:auto;color:var(--coach-accent);font-size:1.4rem}
+.ai-coach[open] summary .ai-chevron{transform:rotate(90deg)}
+.ai-coach form{display:flex;gap:8px;margin-top:14px;align-items:stretch}
+.ai-coach input{min-width:0;flex:1;font-family:inherit;font-size:.95rem}
+.ai-coach form .pg-btn-alt{flex:none;min-width:46px;padding:10px;font-size:1.3rem}
+.ai-coach-output{padding-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mute);font-size:.95rem}
+.ai-coach-output:empty{display:none}
+.ai-feedback{display:flex;align-items:center;gap:14px;margin-top:18px;padding:8px 0;min-height:120px;border-top:1px solid var(--line);animation:coach-arrive .45s ease-out both}
+.ai-feedback img{width:90px;height:112px;object-fit:contain;flex:none}
+.ai-feedback b{display:block;font-size:1.1rem;letter-spacing:0}
+.ai-feedback small{display:block;color:var(--mute);margin-top:4px}
+.ai-feedback.correct b{color:var(--coach-success)}
+.ai-feedback.incorrect b{color:var(--coach-review)}
+.ai-feedback.correct img{animation:guardian-celebrate 1s ease-in-out 2}
+.ai-feedback.incorrect img{animation:detective-review 2.5s ease-in-out 2}
+.ai-level-tag{font-size:.7rem;color:var(--coach-accent);margin-left:8px;white-space:nowrap}
+.ai-loading .ai-guide img{animation:scout-float 1.8s ease-in-out infinite}
+.ai-loading .pg-bot-status{color:var(--coach-accent)}
+.ai-level-error{color:var(--bad)}
+@keyframes scout-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes coach-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes guardian-celebrate{0%,100%{transform:translateY(0)}35%{transform:translateY(-12px) rotate(-4deg)}65%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes detective-review{0%,100%{transform:rotate(0)}35%{transform:rotate(-5deg)}65%{transform:rotate(3deg)}}
+@media(max-width:540px){.ai-guide{gap:10px}.ai-guide img{width:82px;height:108px}.ai-guide h3{font-size:1.3rem}.ai-guide p{font-size:.85rem}.ai-feedback img{width:72px;height:96px}.ai-feedback{gap:10px;min-height:104px}.ai-level-tag{display:block;margin-left:0}}
+@media(prefers-reduced-motion:reduce){.ai-guide img,.ai-feedback,.ai-feedback img,.ai-loading .ai-guide img{animation:none}}

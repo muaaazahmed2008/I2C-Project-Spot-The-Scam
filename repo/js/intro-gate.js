@@ -1,0 +1,1 @@
+/* vibe: decide intro before first paint (once per visit; never with reduced motion) */(function(){var h=document.documentElement;try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('v-intro')){sessionStorage.setItem('v-intro','1');h.classList.add('v-intro-on')}else h.classList.add('v-ready')}catch(e){h.classList.add('v-ready')}})()

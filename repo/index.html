@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spot the Scam — Cyber Security Training Lab</title>
+<meta name="description" content="Hands-on cyber security training with phishing cases, fake website challenges, scam simulations and personal safety tools.">
+<meta property="og:title" content="Spot the Scam — Cyber Security Training Lab">
+<meta property="og:description" content="Train your cyber detective instincts with interactive scam investigations and safety tools.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+
+
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/celebration-tokens.css">
+<link rel="stylesheet" href="css/coach-theme.css">
+<link rel="stylesheet" href="css/motion-toggle.css"><link rel="stylesheet" href="css/cover.css">
+<script src="js/intro-gate.js"></script>
+<meta name="theme-color" content="#06060a">
+<link rel="stylesheet" href="css/vibe.css">
+<link rel="stylesheet" href="css/dashboard-transition.css">
+
+<link rel="stylesheet" href="css/arm-fix.css">
+<link rel="stylesheet" href="css/intro.css">
+</head>
+<body class="locked">
+<div id="gate"><canvas id="gfx" aria-hidden="true"></canvas><canvas id="gate-rain" aria-hidden="true"></canvas><div class="gwrap">
+<div class="gbrand"><svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 3v6c0 4.7-3.3 8.4-8 10-4.7-1.6-8-5.3-8-10v-6z"/><path d="m8 11 3 3 5-5"/></svg><span>Spot the Scam</span></div><div class="gl">
+<h1>Your hands-on <em>cyber security</em> training lab</h1><p class="typ"><span id="typ"></span><i class="caret"></i></p>
+<div class="mid"><div class="feed-box"><h2 class="cl">Live scan log <span>(simulated)</span></h2><div class="feed" id="feed" aria-hidden="true"></div><div class="cover-stats"><div><b id="n0">2,918</b><small>scanned</small></div><div><b id="n1">1,373</b><small>stopped</small></div><div><b>8</b><small>labs &amp; tools</small></div></div></div></div>
+<div class="cover-pills" aria-label="Highlights"><span class="cpill" style="--pc:#34d399"><i></i>AI Phishing Labs</span><span class="cpill" style="--pc:#f472b6"><i></i>Scam Simulations</span><span class="cpill" style="--pc:#fb923c"><i></i>Safety Tools</span></div></div>
+<div class="cover-character"><img class="cover-art" src="assets/images/cover-art.webp" width="1105" height="630" alt="Robotic hand touching a holographic security dashboard with a world map, a shield and a bar chart" decoding="async"><canvas id="gcv" hidden aria-hidden="true"></canvas><span class="cover-scene-title" aria-hidden="true">Spot the <em>Scam</em></span></div>
+<aside class="gauth" aria-label="Account"><div class="tabs" role="tablist"><button role="tab" id="tin" aria-selected="true">Sign In</button><button role="tab" id="tup" aria-selected="false">Create Account</button></div>
+<h2 id="ht">Welcome back</h2><p class="sb" id="hs">Sign in with your email address.</p>
+<form id="fin" novalidate><label for="ie">Email</label><input id="ie" type="email" autocomplete="email" placeholder="Your email address"><label for="ip">Password</label><div class="pw"><input id="ip" type="password" autocomplete="current-password"><button type="button" class="show">Show</button></div><div class="capw"></div><label class="ck"><input type="checkbox" id="keep" checked> Keep me signed in on this device</label><p class="err" id="ein" role="alert"></p><button class="pb" type="submit">Sign In</button></form>
+<form id="fup" hidden novalidate><label for="un">Name</label><input id="un" type="text" autocomplete="name"><label for="ue">Email</label><input id="ue" type="email" autocomplete="email" placeholder="Your email address"><label for="upw">Password</label><div class="pw"><input id="upw" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="show">Show</button></div><div class="meter"><i id="mt"></i></div><div class="mlab" id="ml"></div><label for="uc">Confirm password</label><input id="uc" type="password" autocomplete="new-password"><div class="capw"></div><p class="err" id="eup" role="alert"></p><button class="pb" type="submit">Create Account</button></form>
+<p class="swt" id="sw"></p><div class="or">or</div><button class="gb" id="demo" type="button">Continue as a guest</button><p class="nt" id="privacy-note">Offline edition: use Continue as a guest. Includes bundled practice cases; live AI and secure accounts require the hosted version. Progress lasts until this file is closed or reloaded.</p></aside>
+<p class="foot">© 2026 Spot the Scam · Stay curious. Stay secure.</p></div></div>
+
+<nav id="side" aria-label="Features"></nav>
+<main>
+<canvas id="rain" aria-hidden="true"></canvas><header class="top">
+ <button class="brand" onclick="show('home')"><svg class="logo" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 3v6c0 4.7-3.3 8.4-8 10-4.7-1.6-8-5.3-8-10v-6z"/><circle cx="11" cy="11" r="3"/><path d="M13.3 13.3L16 16"/></svg>Spot the Scam</button>
+ <span class="hr"><span class="pill">Score <b id="tot">0</b> · <b id="rank">Rookie</b></span><span class="pill" id="who"></span><button class="btn alt sm" id="out">Sign out</button></span>
+</header>
+
+<section id="home">
+ <div class="hbg" aria-hidden="true"><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i><i class="o o4"></i><span class="hgrid"></span><span class="hscan"></span><span class="fl" style="left:8%;animation-delay:0s;color:#5df2a8"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V6z"/></svg></span><span class="fl" style="left:24%;animation-delay:-4s;color:#a78bfa"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span class="fl" style="left:42%;animation-delay:-8s;color:#34d399"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M18 12v3M15 12v2"/></svg></span><span class="fl" style="left:60%;animation-delay:-2s;color:#e5b13a"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="11" rx="4"/><path d="M12 8V5M8 12H4M16 12h4M9 5l1.5 1.5M15 5l-1.5 1.5"/></svg></span><span class="fl" style="left:76%;animation-delay:-10s;color:#5df2a8"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V6z"/></svg></span><span class="fl" style="left:90%;animation-delay:-6s;color:#f0616d"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span></div>
+ <h1 id="hi">Welcome back</h1>
+ <p class="mute" style="max-width:52ch">You’re a junior cyber detective. Every case is a real kind of attack. Find the evidence before the scammer finds you. Pick any case from the menu on the left.</p>
+ <div id="dash"></div><div id="cases" hidden></div>
+ <div class="row"><button class="btn alt" onclick="show('report')">See my threat report</button></div>
+</section>
+
+<section id="phish" class="pg-view" hidden></section>
+<section id="sites" class="pg-view" hidden></section>
+<section id="chat" class="pg-view" hidden></section>
+<section id="mal" class="pg-view" hidden></section>
+
+<section id="pw" class="pg-view" hidden>
+ <div class="pg-shell">
+  <div class="pg-top"><div class="pg-mission"><div class="pg-emblem" aria-hidden="true">🔐</div><div><p class="pg-kicker">SAFETY TOOL · CRACK SIMULATOR</p><h2>Password Battle</h2></div></div><button class="pg-quit" onclick="goHome()">← Dashboard</button></div>
+  <div class="pg-hud"><div class="pg-stat"><small>⏱️ CRACK TIME</small><b id="pwtime">Ready</b></div><div class="pg-stat"><small>🛡️ STRENGTH</small><b id="pwverdict">—</b></div><div class="pg-stat"><small>⭐ BEST SCORE</small><b id="pwbest">0/30</b></div></div>
+  <div class="pg-body">
+   <div class="pg-brief"><p>Test a password against a GPU bot guessing 10 billion times per second.</p><span class="pg-step">TYPE → TEST → LOCK IN</span></div>
+   <div class="pg-message">
+    <div class="pg-msghead"><div class="pg-avatar" aria-hidden="true">🤖</div><div><b>GPU Crack Bot</b><small>LOCAL SIMULATOR · 10B GUESSES/SEC</small></div><span class="pg-live info">ACTIVE</span></div>
+    <div class="pg-form">
+     <label class="fld" for="pwin">Test password</label>
+     <input type="text" id="pwin" placeholder="Try a password or passphrase" autocomplete="off" spellcheck="false" aria-label="Password to test">
+     <div class="bar"><div id="pwbar"></div></div>
+     <div class="term mono" id="term">&gt; bot idle</div>
+    </div>
+   </div>
+   <div class="pg-actions"><button class="pg-next" id="pwlock">Lock in this password →</button><button class="pg-btn-alt" onclick="show('home')">← Dashboard</button></div>
+   <div class="fb" id="pwfb" hidden></div>
+   <p class="pg-note">Nothing you type leaves this device. Avoid testing a password you actually use.</p>
+  </div>
+ </div>
+</section>
+
+<section id="url" class="pg-view" hidden>
+ <div class="pg-shell">
+  <div class="pg-top"><div class="pg-mission"><div class="pg-emblem" aria-hidden="true">🔗</div><div><p class="pg-kicker">SAFETY TOOL · URL INSPECTOR</p><h2>Link Checker</h2></div></div><button class="pg-quit" onclick="goHome()">← Dashboard</button></div>
+  <div class="pg-body">
+   <div class="pg-brief"><p>Paste any suspicious link to inspect domain tricks, hidden redirects and spoof signs.</p><span class="pg-step">PASTE → INSPECT</span></div>
+   <div class="pg-message">
+    <div class="pg-msghead"><div class="pg-avatar" aria-hidden="true">🔍</div><div><b>URL Scanner</b><small>RULE-BASED ENGINE · OFFLINE</small></div><span class="pg-live ok">READY</span></div>
+    <div class="pg-form">
+     <label class="fld" for="urlin">Suspicious URL</label>
+     <input type="text" id="urlin" placeholder="http://secure-login.example.top/verify" autocomplete="off" spellcheck="false" aria-label="Link to check">
+    </div>
+   </div>
+   <div class="pg-actions"><button class="pg-next" id="urlgo">Check link →</button><button class="pg-btn-alt" id="urlsample">Try a sample</button><button class="pg-btn-alt" id="urlclear">Clear</button></div>
+   <div id="urlout" class="fb" role="status" aria-live="polite" hidden></div>
+   <p class="pg-note">Rule-based helper running locally on your device — warning signs, not a guarantee.</p>
+  </div>
+ </div>
+</section>
+
+<section id="email" class="pg-view" hidden>
+ <div class="pg-shell">
+  <div class="pg-top"><div class="pg-mission"><div class="pg-emblem" aria-hidden="true">✉️</div><div><p class="pg-kicker">SAFETY TOOL · EMAIL AUDIT</p><h2>Email Checker</h2></div></div><button class="pg-quit" onclick="goHome()">← Dashboard</button></div>
+  <div class="pg-body">
+   <div class="pg-brief"><p>Inspect sender address, wording, links and attachment names for common phishing red flags.</p><span class="pg-step">PASTE → ANALYZE</span></div>
+   <div class="pg-message">
+    <div class="pg-msghead"><div class="pg-avatar" aria-hidden="true">📧</div><div><b>Email Inspector</b><small>LOCAL RULE ENGINE · PRIVATE</small></div><span class="pg-live ok">READY</span></div>
+    <div class="pg-form">
+     <div class="pg-field"><label class="fld" for="emfrom">From (optional)</label><input type="text" id="emfrom" placeholder="PayPal Support &lt;support@paypa1-help.com&gt;" autocomplete="off" spellcheck="false"></div>
+     <div class="pg-field"><label class="fld" for="emsub">Subject</label><input type="text" id="emsub" placeholder="Subject line" autocomplete="off" spellcheck="false"></div>
+     <div class="pg-field"><label class="fld" for="embody">Email text (include links &amp; attachments)</label><textarea id="embody" placeholder="Paste the email body here" spellcheck="false"></textarea></div>
+    </div>
+   </div>
+   <div class="pg-actions"><button class="pg-next" id="emgo">Check email →</button><button class="pg-btn-alt" id="emsample">Try a sample</button><button class="pg-btn-alt" id="emclear">Clear</button></div>
+   <div id="emout" class="fb" role="status" aria-live="polite" hidden></div>
+   <p class="pg-note">Nothing leaves this page. Results highlight warning signs, not a guarantee.</p>
+  </div>
+ </div>
+</section>
+
+<section id="message" class="pg-view" hidden>
+ <div class="pg-shell">
+  <div class="pg-top"><div class="pg-mission"><div class="pg-emblem" aria-hidden="true">📱</div><div><p class="pg-kicker">SAFETY TOOL · SMS &amp; DM AUDIT</p><h2>Message Checker</h2></div></div><button class="pg-quit" onclick="goHome()">← Dashboard</button></div>
+  <div class="pg-body">
+   <div class="pg-brief"><p>Paste a suspicious SMS, WhatsApp or DM to scan for impersonation, payment traps and shady links.</p><span class="pg-step">PASTE → ANALYZE</span></div>
+   <div class="pg-message">
+    <div class="pg-msghead"><div class="pg-avatar" aria-hidden="true">💬</div><div><b>Chat &amp; SMS Inspector</b><small>ON-DEVICE CHECK · PRIVATE</small></div><span class="pg-live ok">READY</span></div>
+    <div class="pg-form">
+     <div class="pg-field"><label class="fld" for="msgchannel">Message channel</label><select id="msgchannel"><option>SMS</option><option>WhatsApp</option><option>Social media DM</option><option>Other</option></select></div>
+     <div class="pg-field"><label class="fld" for="msgbody">Message text</label><textarea id="msgbody" placeholder="Paste a suspicious text or chat message, including any links" spellcheck="false"></textarea></div>
+    </div>
+   </div>
+   <div class="pg-actions"><button class="pg-next" id="msggo">Check message →</button><button class="pg-btn-alt" id="msgsample">Try a sample</button><button class="pg-btn-alt" id="msgclear">Clear</button></div>
+   <div id="msgout" class="fb" role="status" aria-live="polite" hidden></div>
+   <p class="pg-note">Checks run on this device. Results are warning signs, not proof that a sender is safe or unsafe.</p>
+  </div>
+ </div>
+</section>
+<section id="report" hidden></section>
+</main>
+<div id="unlock-modal" class="um-backdrop" role="dialog" aria-modal="true" aria-labelledby="um-title" hidden>
+ <div class="um-card">
+  <button class="um-close" id="um-close" type="button" aria-label="Close">×</button>
+  <button class="um-sound" id="um-sound" type="button" aria-label="Mute celebration sound" title="Mute celebration sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="um-sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="um-sound-muted" d="m16 9 5 6m0-6-5 6"/></svg></button>
+  <div class="um-delivery" aria-hidden="true">
+   <i class="um-speed s1"></i><i class="um-speed s2"></i><i class="um-speed s3"></i>
+   <svg class="um-truck" viewBox="0 0 160 92">
+    <g class="um-chassis">
+     <rect class="cargo" x="17" y="29" width="83" height="43" rx="7"/>
+     <path class="body" d="M100 38h22q7 0 10 7l13 19v9H98V40z"/>
+     <path class="glass" d="M106 43h15l11 17h-26z"/>
+     <rect class="metal" x="13" y="69" width="136" height="7" rx="3"/>
+     <rect class="parcel" x="140" y="63" width="8" height="5" rx="2"/>
+     <circle class="ink" cx="112" cy="51" r="2"/><circle class="ink" cx="121" cy="51" r="2"/>
+     <path class="line" d="M113 56q4 4 8 0M106 65h6"/>
+     <rect class="glass" x="48" y="46" width="22" height="18" rx="4"/>
+     <path class="lock-line um-shackle" d="M53 46v-5a7 7 0 0 1 14 0v5"/>
+     <path class="line" d="m55 54 3 3 6-6"/>
+     <g class="um-parcel"><rect class="parcel" x="36" y="8" width="39" height="21" rx="3"/><path class="ribbon" d="M51 8h8v21h-8z"/><path class="line" d="m43 17 3 3 4-5"/></g>
+    </g>
+    <g class="wheel"><circle class="ink" cx="39" cy="75" r="11"/><circle class="metal" cx="39" cy="75" r="6"/><path class="line" d="M39 70v10m-5-5h10"/></g>
+    <g class="wheel"><circle class="ink" cx="123" cy="75" r="11"/><circle class="metal" cx="123" cy="75" r="6"/><path class="line" d="M123 70v10m-5-5h10"/></g>
+   </svg>
+  </div>
+  <div class="um-kicker"><i></i>Reward Unlocked</div>
+  <h2 id="um-title">Safety Tools Unlocked</h2>
+  <p class="um-sub">30 training points reached. All 4 tools are now active.</p>
+  <div class="um-tools">
+   <button class="um-tool" type="button" data-tool="pw" style="--tc:#a78bfa;--d:90ms"><span></span>Password Battle</button>
+   <button class="um-tool" type="button" data-tool="url" style="--tc:#fb923c;--d:150ms"><span></span>Link Checker</button>
+   <button class="um-tool" type="button" data-tool="email" style="--tc:#a3e635;--d:210ms"><span></span>Email Checker</button>
+   <button class="um-tool" type="button" data-tool="message" style="--tc:#38bdf8;--d:270ms"><span></span>Message Checker</button>
+  </div>
+  <button class="um-btn" id="um-cta" type="button">Explore Tools <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+ </div>
+</div>
+
+<script src="js/mission-generator.js"></script>
+<script src="js/login-transition.js"></script>
+<script src="js/offline-cloud.js"></script>
+<script src="js/celebration-audio.js"></script>
+<script src="js/app.js"></script>
+<script src="js/lab-ui.js"></script>
+<script src="js/cursor.js"></script>
+<script src="js/shield-scanner.js"></script>
+<script src="js/lab-extensions.js"></script>
+<script src="js/vibe.js" id="vibe-js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+:root{--entry-blue:oklch(.78 .14 230);--entry-purple:oklch(.66 .23 295);--entry-core:oklch(.97 .025 235);--entry-dark:oklch(.13 .04 285)}
+#dashboard-transition{position:fixed;inset:0;z-index:10000;overflow:hidden;pointer-events:auto;isolation:isolate}
+.dt-artwork{position:absolute;pointer-events:none}
+.dt-artwork img{position:absolute;width:100%;height:100%;object-fit:contain;transform-origin:64.7% 45.5%;will-change:transform}
+.dt-hand{clip-path:polygon(0 90%,26% 68%,40% 53%,47% 52%,53% 45%,64.7% 43%,66% 47%,57% 54%,58% 66%,60% 82%,38% 100%,0 100%)}
+.dt-finger{clip-path:polygon(46% 54%,53% 46%,64.7% 43%,66% 47%,55% 55%,49% 62%)}
+.active .dt-hand{animation:systemHand 1.1s cubic-bezier(.22,1,.36,1) both}
+.active .dt-finger{animation:systemFinger 1.1s cubic-bezier(.22,1,.36,1) both}
+.dt-ripple,.dt-wave,.dt-particles,.dt-trails{position:absolute;left:var(--touch-x);top:var(--touch-y);pointer-events:none}
+.dt-ripple{width:180px;aspect-ratio:1;border:2px solid var(--entry-blue);border-radius:50%;box-shadow:0 0 22px var(--entry-blue),inset 0 0 16px var(--entry-purple);opacity:0}
+.active .dt-ripple{animation:systemRipple 1s .48s ease-out both}
+.active .dt-ripple-second{border-color:var(--entry-purple);animation-delay:.62s}
+.dt-wave{width:var(--wave-size);height:var(--wave-size);border-radius:50%;background:radial-gradient(circle,var(--entry-dark) 0%,var(--entry-dark) 56%,var(--entry-purple) 84%,var(--entry-blue) 96%,var(--entry-core) 100%);box-shadow:0 0 45px var(--entry-purple);opacity:0;will-change:transform}
+.active .dt-wave{animation:systemWave 1.25s .65s cubic-bezier(.65,0,.25,1) both}
+.dt-trails{width:300px;aspect-ratio:1;background:repeating-conic-gradient(from 20deg,transparent 0deg 29deg,var(--entry-blue) 30deg,transparent 31deg 60deg);border-radius:50%;mask-image:radial-gradient(circle,transparent 18%,black 40%,transparent 71%);opacity:0}
+.active .dt-trails{animation:systemRipple 1.15s .5s ease-out both}
+.dt-particles i{position:absolute;width:3px;height:3px;background:var(--entry-core);box-shadow:0 0 9px var(--entry-blue);opacity:0}
+.active .dt-particles i{animation:systemParticle 1s .52s ease-out both}
+.dt-scan{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(0deg,transparent 0 5px,color-mix(in oklch,var(--entry-blue) 12%,transparent) 6px);pointer-events:none}
+.active .dt-scan{animation:systemScan .6s 1.25s ease-out both}
+#dashboard-transition.leave{animation:systemReveal .85s ease-in-out both;pointer-events:auto}
+#gate[aria-busy=true]{overflow:hidden;pointer-events:none}
+#gate[aria-busy=true] .cover-character::after{animation:none;opacity:.7}
+@keyframes systemHand{0%{transform:none}35%{transform:translate(-3px,3px) rotate(-.4deg)}53%{transform:translate(5px,-3px) rotate(.25deg)}72%,100%{transform:none}}
+@keyframes systemFinger{0%,25%{transform:none}48%{transform:translate(3px,-2px) rotate(.65deg)}60%{transform:translate(1px,0) rotate(-.25deg)}85%,100%{transform:none}}
+@keyframes systemRipple{0%{opacity:0;transform:translate(-50%,-50%) scale(.08)}15%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}}
+@keyframes systemWave{0%{opacity:0;transform:translate(-50%,-50%) scale(.001)}8%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes systemParticle{0%{opacity:0;transform:rotate(var(--angle)) translateX(8px)}15%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateX(var(--distance))}}
+@keyframes systemScan{0%,100%{opacity:0}24%{opacity:.45;transform:translateX(2px)}28%{transform:translateX(-2px)}32%{transform:none}70%{opacity:.15}}
+@keyframes systemReveal{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#dashboard-transition,#dashboard-transition *{animation:none!important;transition:none!important}}
+
+/* Enhanced cinematic entry */
+.dt-artwork img{filter:saturate(.88) brightness(.94)}
+.dt-hand{clip-path:polygon(0 88%,17% 78%,29% 68%,35% 61%,42% 55%,49% 51%,56% 46%,64% 43%,65% 45%,63% 48%,55% 53%,52% 58%,56% 64%,58% 78%,56% 85%,42% 91%,30% 90%,17% 100%,0 100%);transform-origin:0% 100%}
+.dt-finger{display:none}
+.active .dt-hand{animation:systemHand 1.35s cubic-bezier(.4,0,.2,1) both}
+@keyframes systemHand{0%{transform:none}34%{transform:translate(-3.5%,4%) rotate(1.5deg)}64%{transform:none}72%{transform:translate(.4%,-.4%)}100%{transform:none}}
+#gate[aria-busy=true] .cover-art{animation-play-state:paused}
+.dt-contact{position:absolute;left:var(--touch-x);top:var(--touch-y);width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#e4faff 0%,#48cfff 12%,#7545ff66 35%,transparent 70%);opacity:0;pointer-events:none}
+.active .dt-contact{animation:contactGlow .95s .86s ease-out both}
+@keyframes contactGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}22%{opacity:.9;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.5)}}
+.active .dt-ripple{animation-delay:.88s}.active .dt-ripple-second{animation-delay:1.06s}
+.active .dt-trails{animation-delay:.88s;width:var(--wave-size);background:repeating-conic-gradient(from 20deg,transparent 0deg 19deg,#65cfff 20deg,transparent 21deg 40deg,#a878ff 41deg,transparent 42deg 60deg)}
+.active .dt-particles i{animation-delay:.9s}
+.active .dt-wave{animation:systemWave 1.4s 1.12s cubic-bezier(.65,0,.25,1) both}
+.active .dt-scan{animation-delay:1.8s}
+#dashboard-transition.leave{animation-duration:1s}

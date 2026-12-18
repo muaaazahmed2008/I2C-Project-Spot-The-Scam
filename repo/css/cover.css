@@ -1,0 +1,80 @@
+/* ===== Cover v3: layout, hero art and account panel follow the holographic reference ===== */
+#gate{background:radial-gradient(1100px 700px at 62% 40%,rgba(54,34,170,.32) 0%,transparent 62%),radial-gradient(800px 480px at 0% 0%,rgba(76,29,149,.26) 0%,transparent 60%),#04021a}
+#gate #gfx{opacity:.3}
+#gate-rain{opacity:.3}
+
+#gate .gwrap{position:relative;max-width:none;width:100%;min-height:100vh;box-sizing:border-box;padding:clamp(18px,2.8vw,44px) clamp(18px,3.6vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,390px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"brand account" "intro account" "footer account";gap:clamp(14px,2vw,28px) clamp(24px,3vw,56px);align-content:stretch;align-items:stretch}
+
+/* brand badge */
+#gate .gbrand{grid-area:brand;position:relative;z-index:2;justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:12px;margin:0;padding:10px 22px 10px 16px;border:1px solid #5b3fd6;border-radius:8px;background:rgba(10,6,34,.72);box-shadow:0 0 0 1px rgba(124,77,255,.12),0 0 26px rgba(91,63,214,.28);font-size:1.15rem;font-weight:600;color:#fff}
+#gate .gbrand .logo{width:32px;height:32px;color:#b9a6ff}
+
+/* headline column */
+#gate .gl{grid-area:intro;position:relative;z-index:2;display:flex;flex-direction:column;min-width:0;align-self:stretch;padding-top:clamp(6px,3vh,36px)}
+#gate .gl h1{font-size:clamp(2rem,2.95vw,3rem);font-weight:800;line-height:1.14;letter-spacing:-.01em;max-width:11.4em;margin:0 0 8px;color:#fff;text-shadow:0 2px 20px rgba(4,2,26,.95)}
+#gate .gl h1 em{text-shadow:none;background:linear-gradient(90deg,#d58bff,#f06bd0);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#gate .typ{font-size:clamp(1.1rem,1.65vw,1.6rem);font-weight:700;color:#f472b6;min-height:1.5em;margin:0 0 auto;text-shadow:0 2px 14px rgba(4,2,26,.95)}
+#gate .typ .caret{background:#f472b6}
+#gate .mid{display:none}
+
+/* feature pills */
+#gate .cover-pills{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:14px;margin-top:auto;padding-top:18px}
+#gate .cpill{min-height:0;padding:14px 22px;border-radius:6px;gap:12px;justify-content:flex-start;font-size:.98rem;font-weight:600;line-height:1.2;color:#fff;background:rgba(8,5,30,.8);border:1px solid var(--pb,var(--pc));box-shadow:0 0 18px color-mix(in srgb,var(--pb,var(--pc)) 24%,transparent)}
+#gate .cpill i{width:12px;height:12px;box-shadow:0 0 10px var(--pc)}
+#gate .cpill:nth-child(1){--pb:#22d3c5}
+#gate .cpill:nth-child(2){--pb:#d946ef}
+#gate .cpill:nth-child(3){--pb:#f59e0b}
+
+/* hero art sits behind the text, fading into the page */
+#gate .cover-character{grid-area:auto;position:absolute;z-index:1;left:0;top:47%;transform:translateY(-50%);width:min(72%,calc(100% - 460px));max-width:1250px;aspect-ratio:1105/630;display:block;margin:0;padding:0;justify-self:auto;align-self:auto;pointer-events:none}
+#gate .cover-character::before{display:none}
+#gate .cover-scene-title{display:none}
+#gate .cover-art{display:block;width:100%;height:100%;max-width:none;object-fit:contain;filter:none;animation:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 90%,transparent 100%);mask-composite:intersect}
+#gate .cover-character::after{content:"";position:absolute;left:64.7%;top:45.5%;width:16%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(130,175,255,.6) 0%,rgba(110,90,255,.22) 36%,transparent 70%);mix-blend-mode:screen;animation:cvPulse 3.2s ease-in-out infinite}
+@keyframes cvPulse{0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(.85)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.15)}}
+
+/* account panel */
+#gate .gauth{--fh:clamp(40px,5.5vh,50px);--gap:clamp(8px,1.6vh,14px);grid-area:account;position:relative;z-index:3;align-self:center;width:100%;min-width:0;padding:clamp(16px,2.4vh,26px) clamp(18px,1.9vw,26px);background:rgba(13,8,40,.86);border:1px solid #4f35c9;border-radius:10px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(139,92,246,.18),0 0 40px rgba(91,63,214,.35),0 30px 80px rgba(0,0,0,.55)}
+#gate .gauth .tabs{background:rgba(8,5,28,.65);border:1px solid rgba(196,181,253,.6);border-radius:8px;padding:4px;gap:4px;margin-bottom:clamp(12px,2.4vh,22px);box-shadow:0 0 14px rgba(167,139,250,.25)}
+#gate .gauth .tabs button{height:calc(var(--fh) - 4px);padding:0 8px;border-radius:6px;font-size:.95rem;font-weight:600;color:#ece7ff;background:transparent;border:1px solid rgba(196,181,253,.45);box-shadow:none}
+#gate .gauth .tabs button[aria-selected=true]{background:linear-gradient(180deg,#7c4dff,#5a30e6);color:#fff;border-color:rgba(167,139,250,.85);box-shadow:0 0 18px rgba(124,77,255,.55)}
+#gate .gauth h2{font-size:clamp(1.35rem,3.2vh,1.7rem);font-weight:800;color:#fff;margin:0 0 6px}
+#gate .gauth .sb{font-size:1rem;color:#e4defa;margin:0 0 clamp(10px,2vh,18px)}
+#gate .gauth label,#gate .gauth .capw>label{font-size:.95rem;font-weight:700;color:#fff;margin:0 0 clamp(5px,1vh,8px)}
+#gate .gauth input:is([type=text],[type=email]),#gate .gauth input[type=password]{height:var(--fh);margin-bottom:var(--gap);border-radius:6px;background:#090622;border:1px solid rgba(124,92,255,.55);box-shadow:none;color:#fff;font:1rem system-ui,-apple-system,"Segoe UI",sans-serif}
+#gate .gauth input::placeholder{color:rgba(196,181,253,.45)}
+#gate .gauth input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(124,77,255,.3)}
+#gate .gauth .show{top:calc(var(--fh)/2 - 10px);color:#e879f9;font-weight:700;font-size:.9rem}
+#gate .gauth .capw>label{display:block;margin-top:2px}
+#gate .gauth .cp{flex-wrap:nowrap;gap:8px}
+#gate .gauth .cp canvas{width:calc((var(--fh) - 4px)*3.25);height:calc(var(--fh) - 4px);border-radius:6px;border:1px solid rgba(124,92,255,.55);box-shadow:none;background:#090622}
+#gate .gauth .rf{width:calc(var(--fh) - 4px);height:calc(var(--fh) - 4px);border-radius:6px;border:1px solid rgba(196,181,253,.7);background:#090622;color:#fff;box-shadow:0 0 12px rgba(167,139,250,.3)}
+#gate .gauth .cp input{height:calc(var(--fh) - 4px);margin:0;width:0;flex:1 1 0;min-width:0;padding:0 10px;border-radius:6px;background:#090622;border:1px solid rgba(124,92,255,.55);font:.85rem "JetBrains Mono",monospace;letter-spacing:.08em;color:#fff}
+#gate .gauth .capw small{font-size:.82rem;color:#d8d0f5;margin:clamp(5px,1vh,8px) 0 var(--gap)}
+#gate .gauth .ck{font-size:.9rem;color:#fff;font-weight:500!important;margin-bottom:var(--gap)!important}
+#gate .gauth .err{min-height:1.1em;margin:0 0 4px}
+#gate .gauth .ck input{accent-color:#7c4dff}
+#gate .gauth .pb{height:var(--fh);border-radius:6px;border:1px solid rgba(167,139,250,.6);background:linear-gradient(180deg,#7c4dff,#5a30e6);font-size:1.05rem;font-weight:700;box-shadow:0 0 22px rgba(124,77,255,.5)}
+#gate .gauth .swt{color:#fff;font-size:.95rem;margin:clamp(10px,1.8vh,16px) 0 0}
+#gate .gauth .swt button{color:#e879f9;font-weight:700}
+#gate .gauth .or{color:#e4defa;margin:var(--gap) 0}
+#gate .gauth .or::before,#gate .gauth .or::after{background:rgba(196,181,253,.2)}
+#gate .gauth .gb{height:var(--fh);border-radius:6px;border:1px solid #2dd4bf;background:rgba(8,5,28,.7);color:#fff;font-weight:600;box-shadow:0 0 16px rgba(45,212,191,.22)}
+#gate .gauth .gb:hover{background:rgba(45,212,191,.12);border-color:#5eead4}
+#gate .gauth .nt{font-size:clamp(.7rem,1.5vh,.78rem);line-height:1.45;color:#d3caef;margin:var(--gap) 0 0}
+#gate .foot{grid-area:footer;position:relative;z-index:2;align-self:end;text-align:left;margin:0;padding-top:10px;font-size:.72rem;color:rgba(212,204,240,.55)}
+
+/* stacked layout: brand, headline, art, account, pills */
+@media(max-width:1000px){
+ #gate .gwrap{display:flex;flex-direction:column;max-width:640px;min-height:auto;margin:0 auto;padding:20px 18px 24px;gap:18px}
+ #gate .gbrand{order:1;align-self:flex-start}
+ #gate .gl{display:contents}
+ #gate .gl h1{order:2;max-width:none;margin:0;font-size:clamp(1.9rem,7vw,2.5rem)}
+ #gate .typ{order:3;margin:0;font-size:1.05rem}
+ #gate .cover-character{order:4;position:relative;left:auto;top:auto;transform:none;width:calc(100% + 36px);max-width:none;margin:0 -18px}
+ #gate .gauth{order:5;max-width:none;align-self:stretch}
+ #gate .cover-pills{order:6;margin-top:0;padding-top:0}
+ #gate .foot{order:7;text-align:center}
+}
+@media(max-width:480px){#gate .cover-pills{flex-direction:column}#gate .cpill{padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){#gate .cover-character::after{animation:none;opacity:.6}}

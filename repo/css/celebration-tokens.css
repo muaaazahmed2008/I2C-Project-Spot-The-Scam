@@ -1,0 +1,85 @@
+/* Shared celebration tokens: imported by the app and standalone training lab. */
+:root {
+  --unlock-cyan: oklch(.8 .14 220);
+  --unlock-mint: oklch(.82 .16 155);
+  --unlock-gold: oklch(.86 .16 85);
+  --unlock-coral: oklch(.73 .19 25);
+  --unlock-violet: oklch(.74 .16 305);
+  --unlock-ink: oklch(.15 .02 260);
+  --unlock-glass: oklch(.92 .04 220);
+  --unlock-metal: oklch(.61 .03 260);
+  --unlock-road: oklch(.36 .04 235);
+  --unlock-glow: color-mix(in oklch, var(--unlock-cyan) 32%, transparent);
+  --unlock-neon-cyan: oklch(.94 .07 220);
+  --unlock-neon-pink: oklch(.89 .1 330);
+  --unlock-neon-gold: oklch(.94 .12 100);
+  --unlock-neon-shadow: color-mix(in oklch, var(--unlock-violet) 28%, transparent);
+  --unlock-border: linear-gradient(115deg, var(--unlock-neon-cyan), var(--unlock-mint), var(--unlock-neon-gold), var(--unlock-neon-pink), var(--unlock-neon-cyan));
+}
+.um-backdrop { overflow-y: auto; }
+.um-card { flex-shrink: 0; box-shadow: 0 0 8px var(--unlock-glow), 0 0 26px var(--unlock-glow), 0 0 44px var(--unlock-neon-shadow), 0 28px 80px color-mix(in oklch, var(--unlock-ink) 85%, transparent); }
+.um-card::before {
+  inset: 0; height: auto; padding: 3px; border-radius: inherit;
+  background: var(--unlock-border); background-size: 300% 300%;
+  -webkit-mask: linear-gradient(var(--unlock-ink) 0 0) content-box, linear-gradient(var(--unlock-ink) 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none; animation: none;
+}
+.um-backdrop.open .um-card::before { animation: unlockCircuit 4s linear infinite; }
+.um-close { z-index: 2; }
+.um-sound { position: absolute; top: 18px; left: 18px; z-index: 2; width: 32px; height: 32px; padding: 6px; border: 1px solid var(--unlock-metal); border-radius: 6px; background: transparent; color: var(--unlock-glass); cursor: pointer; }
+.um-sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.um-sound:focus-visible { outline: 2px solid var(--unlock-cyan); outline-offset: 3px; }
+.um-sound-muted, .um-sound[aria-pressed="true"] .um-sound-waves { display: none; }
+.um-sound[aria-pressed="true"] .um-sound-muted { display: block; }
+.um-shackle { transform-origin: 53px 46px; transition: transform .22s ease-out; }
+.um-backdrop.lock-open .um-shackle { transform: rotate(-30deg); }
+.um-delivery { position: relative; width: 240px; max-width: 100%; height: 96px; margin: 0 auto 14px; overflow: hidden; }
+.um-delivery::after { content: ''; position: absolute; inset: auto 8px 5px; height: 2px; background: linear-gradient(90deg, transparent, var(--unlock-road), transparent); }
+.um-truck { position: absolute; bottom: 8px; left: 45px; width: 150px; height: 86px; overflow: visible; }
+.um-truck .body { fill: var(--unlock-cyan); }
+.um-truck .cargo { fill: var(--unlock-violet); }
+.um-truck .parcel { fill: var(--unlock-gold); }
+.um-truck .ribbon { fill: var(--unlock-coral); }
+.um-truck .glass { fill: var(--unlock-glass); }
+.um-truck .ink { fill: var(--unlock-ink); }
+.um-truck .metal { fill: var(--unlock-metal); }
+.um-truck .line { fill: none; stroke: var(--unlock-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.um-truck .lock-line { fill: none; stroke: var(--unlock-glass); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.um-truck .wheel { transform-box: fill-box; transform-origin: center; }
+.um-speed { position: absolute; left: 12px; height: 2px; border-radius: 2px; background: var(--unlock-mint); opacity: 0; }
+.um-speed.s1 { top: 44px; width: 27px; }
+.um-speed.s2 { top: 61px; width: 18px; animation-delay: .3s !important; }
+.um-speed.s3 { top: 74px; width: 32px; animation-delay: .6s !important; }
+.um-backdrop.open .um-truck { animation: unlockDrive 4.8s ease-in-out infinite; }
+.um-backdrop.open .um-chassis { animation: unlockSuspension .48s ease-in-out infinite alternate; }
+.um-backdrop.open .wheel { animation: unlockWheel .8s linear infinite; }
+.um-backdrop.open .um-parcel { animation: unlockParcel .96s ease-in-out infinite alternate; }
+.um-backdrop.open .um-speed { animation: unlockSpeed .9s ease-out infinite; }
+.um-card h2 { letter-spacing: 0; }
+.um-btn { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.um-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s ease; }
+.um-btn:hover svg { transform: translateX(4px); }
+.tools-arrival .pg-shell { animation: toolsArrival .65s ease-out both; }
+.tools-arrival h2:focus { outline: none; }
+@keyframes toolsArrival { from { opacity: .4; transform: translateY(12px); box-shadow: 0 0 0 2px var(--unlock-cyan), 0 0 28px var(--unlock-glow); } to { opacity: 1; transform: translateY(0); box-shadow: 0 0 0 0 transparent; } }
+@keyframes unlockCircuit { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes unlockDrive { 0% { transform: translateX(-210px) rotate(-4deg); } 20%,65% { transform: translateX(0); } 72% { transform: translateX(-5px) rotate(-2deg); } 90%,100% { transform: translateX(220px) rotate(2deg); } }
+@keyframes unlockSuspension { to { transform: translateY(2px); } }
+@keyframes unlockWheel { to { transform: rotate(360deg); } }
+@keyframes unlockParcel { to { transform: translateY(-3px) rotate(-2deg); } }
+@keyframes unlockSpeed { 0% { opacity: 0; transform: translateX(14px); } 30% { opacity: .8; } 100% { opacity: 0; transform: translateX(-12px); } }
+@media (max-height: 550px) {
+  .um-backdrop { align-items: safe center; padding: 12px; }
+  .um-card { padding-top: 18px; padding-bottom: 18px; }
+  .um-delivery { height: 82px; margin-bottom: 6px; }
+  .um-sub, .um-tools { margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tools-arrival .pg-shell { animation: none; }
+  .um-btn svg { transition: none; }
+  .um-btn:hover svg { transform: none; }
+  .um-shackle { transition: none; }
+  .um-backdrop.open .um-card::before, .um-delivery * { animation: none !important; }
+  .um-speed { opacity: .5; }
+}

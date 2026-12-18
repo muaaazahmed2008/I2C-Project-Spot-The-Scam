@@ -1,0 +1,183 @@
+/* ==========================================================================
+   SPOT THE SCAM · "VIBE" LAYER
+   Styling + motion only. No markup, IDs, classes or app logic are changed.
+   Tweak everything from the :root block below.
+   ========================================================================== */
+:root{
+  /* colour */
+  --v-bg:#06060a; --v-bg-2:#0a0a11; --v-panel:#0e0e17; --v-panel-2:#151522;
+  --v-line:#262639; --v-line-hi:#3a3a58;
+  --v-ink:#ecebf4; --v-mute:#a9a7bd;
+  --v-accent:#a78bfa;            /* THE accent. Change this one value to re-colour the site. */
+  --v-accent-2:#c9bcff; --v-accent-ink:#0b0713; --v-glow:167 139 250;   /* glow = accent as r g b */
+  --v-ok:#5df2a8; --v-warn:#ffb020; --v-bad:#ff6b6b;
+  /* type */
+  --v-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI Variable","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --v-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --v-fs-label:clamp(.62rem,.58rem + .16vw,.72rem);
+  --v-fs-h1:clamp(2.3rem,1.5rem + 3.6vw,3.7rem);
+  --v-fs-h2:clamp(1.35rem,1.1rem + 1vw,1.75rem);
+  /* shape + depth */
+  --v-r-sm:8px; --v-r-md:14px; --v-r-lg:20px; --v-r-xl:26px;
+  --v-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px -18px rgba(0,0,0,.85);
+  --v-shadow-hi:0 0 0 1px rgb(var(--v-glow)/.55),0 16px 44px -14px rgb(var(--v-glow)/.5);
+  --v-glass:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  /* motion */
+  --v-ease:cubic-bezier(.22,1,.36,1); --v-speed:1;           /* raise --v-speed to slow everything down */
+  --v-dur:calc(.55s*var(--v-speed)); --v-dur-fast:calc(.2s*var(--v-speed));
+  --v-grid:56px; --v-noise:.035;
+}
+
+/* ---- 1. Re-point the app's own tokens at the vibe tokens (no app rule is edited) ---- */
+:root[data-theme="dark"]{
+  --bg:var(--v-bg); --panel:var(--v-panel); --ink:var(--v-ink); --mute:var(--v-mute); --line:var(--v-line);
+  --acc:var(--v-accent); --accink:var(--v-accent-ink);
+  --lab-cover-bg:var(--v-bg); --lab-surface:var(--v-panel);
+  --lab-border-base:var(--v-line-hi);
+  --lab-cyan:var(--v-accent); --lab-violet:var(--v-accent); --lab-pink:var(--v-accent);   /* decorative hues → one accent */
+  --pg-paper:var(--v-panel);
+}
+html{scroll-behavior:smooth;scrollbar-color:var(--v-line-hi) var(--v-bg);scrollbar-width:thin}
+html body{background:
+  radial-gradient(1100px 560px at 10% -12%,rgb(var(--v-glow)/.17),transparent 62%),
+  radial-gradient(800px 500px at 105% 4%,rgba(70,60,200,.11),transparent 60%),
+  var(--v-bg) fixed;
+  font-family:var(--v-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#gate{background:radial-gradient(900px 520px at 80% 10%,rgb(var(--v-glow)/.14),transparent 65%),var(--v-bg)}
+
+/* faint grid (under content) + film grain (over everything, non-interactive) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgb(var(--v-glow)/.05) 1px,transparent 1px) 0 0/var(--v-grid) var(--v-grid),linear-gradient(90deg,rgb(var(--v-glow)/.05) 1px,transparent 1px) 0 0/var(--v-grid) var(--v-grid);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 25%,transparent 80%)}
+html::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:var(--v-noise);mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---- 2. Typography ---- */
+html body :is(h1,h2,h3){font-family:var(--v-sans)}
+html body h1{font-size:var(--v-fs-h1);font-weight:800;letter-spacing:-.04em;line-height:1.03}
+html body .gl h1{font-size:clamp(2.2rem,1.4rem + 3vw,3.4rem);letter-spacing:-.04em;line-height:1.05}
+html body h2{font-weight:750;letter-spacing:-.03em}
+html body .pg-mission h2{font-size:var(--v-fs-h2);letter-spacing:-.03em;line-height:1.1}
+html body .gl h1 em{background:linear-gradient(90deg,var(--v-accent-2),var(--v-accent) 60%,#7c6bff);-webkit-background-clip:text;background-clip:text}
+/* small labels: mono, uppercase, wide tracking */
+html body :is(.pg-kicker,.pg-step,.pg-round-label,.pg-stat small,.sb-h,.cl,.um-kicker,.cover-stats small){
+  font-family:var(--v-mono);font-size:var(--v-fs-label);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+html body :is(.cover-stats b,.rn,.pnl h3){font-family:var(--v-mono)}
+html body .pnl h3{font-size:var(--v-fs-label);letter-spacing:.12em;text-transform:uppercase}
+html body #side .sb-h{font-family:var(--v-mono);font-size:var(--v-fs-label);letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+html body code,html body kbd,html body .mono{font-family:var(--v-mono)}
+
+/* ---- 3. Surfaces: neutral hairlines, glass, soft depth. Rainbow edges fade to a 26% tint. ---- */
+html body :is(header.top,.brand,.gbrand,.gauth,.feed-box,.tabs,.tabs button,.cpill,.pill,.pnl,.stats>div,.tiles>div,.card,.fcd,.fi,.sb-i,.sb-i .st,.fcard .st,.rb,.rl span,.chip,.toast,.msg,.browser,.file,.bub,.term,.cp canvas,button.rf,.btn,.pb,.gb,.pg-shell,.pg-emblem,.pg-avatar,.pg-rounds span,.pg-letter,.pg-quit,.pg-btn-alt,.pg-next,.pg-step,.pg-live,.pg-file-card,.pg-report-score,.pg-mini,.pg-site-foot .pg-option,.um-card,.um-tool,.um-btn,.um-close,.um-badge,.um-kicker,.flag .wt,input:is([type=text],[type=email]),input[type=password],textarea,select){border-color:color-mix(in oklch,var(--box-edge,var(--lab-cyan)) 26%,var(--v-line-hi));box-shadow:var(--v-shadow)}
+html body :is(.browser.no,.file.no,.flag .wt.h){border-color:color-mix(in oklch,var(--bad) 70%,var(--v-line-hi))}
+html body :is(.browser.ok,.file.ok){border-color:color-mix(in oklch,var(--v-ok) 55%,var(--v-line-hi))}
+html body #side .sb-i{border-color:color-mix(in oklch,var(--v-accent) 24%,var(--v-line-hi));box-shadow:none}
+html body #side .sb-i[onclick]{--box-edge:var(--v-accent)}
+html body .pnl::before{background:linear-gradient(90deg,var(--v-accent),transparent 70%)}
+html body .pnl.wide::before{background:linear-gradient(90deg,var(--v-accent),rgba(124,107,255,.2) 60%,transparent)}
+html body :is(.pnl,.feed-box,.stats>div,.tiles>div,.card,.fcd,.pg-shell,.pg-stat,.pg-message,.pg-site-card,.um-tool){background-image:var(--v-glass)}
+html body :is(header.top,.gauth,.toast){-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+html body .gauth{background-color:rgba(14,14,23,.78);border-radius:var(--v-r-xl)}
+html body header.top{background-color:rgba(10,10,17,.72);border-radius:var(--v-r-md)}
+html body :is(.pnl,.card,.fcd,.feed-box,.stats>div,.tiles>div){border-radius:var(--v-r-md)}
+html body .hbg .o{opacity:.26}
+html body :is(.o1,.o2){background:var(--v-accent)}
+html body :is(.o3,.o4){background:#4b3fd6}
+html body .pg-view .pg-shell{background-color:var(--v-bg-2)}
+html body #side{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--v-bg-2)}
+
+/* hover: lift + glowing accent border (higher specificity than the app's hover rule) */
+html body:not(.v-x) :is(.card,.fcd,.sb-i,.btn,.gb,.pg-btn-alt,.pg-quit,.um-tool,.pg-level,.pg-option,.pnl.lift):hover{
+  border-color:rgb(var(--v-glow)/.75);box-shadow:var(--v-shadow-hi)}
+html body:not(.v-x) :is(.card,.fcd,.um-tool):hover{transform:translateY(-4px)}
+html body :is(.card,.fcd,.um-tool,.pg-level,.pg-option){transition:transform var(--v-dur-fast) var(--v-ease),border-color var(--v-dur-fast),box-shadow var(--v-dur-fast) var(--v-ease),background-color var(--v-dur-fast)}
+
+/* ---- 4. Buttons, links, forms, focus, selection, scrollbar ---- */
+html body :is(.btn,.gb,.pg-btn-alt,.pg-quit,.pg-next,.rb,.pb,button.rf){font-family:var(--v-sans);letter-spacing:-.005em;
+  transition:transform var(--v-dur-fast) var(--v-ease),box-shadow var(--v-dur-fast) var(--v-ease),border-color var(--v-dur-fast),background-color var(--v-dur-fast),filter var(--v-dur-fast)}
+html body .btn:not(.alt){background:linear-gradient(180deg,var(--v-accent-2),var(--v-accent));color:var(--v-accent-ink);border-radius:var(--v-r-sm)}
+html body .btn:not(.alt):hover{box-shadow:0 0 0 1px rgb(var(--v-glow)/.6),0 10px 34px -8px rgb(var(--v-glow)/.65);filter:brightness(1.05)}
+html body :is(.btn,.gb,.pg-btn-alt,.pg-quit,.pg-next,.rb,.pb,.card,.sb-i,.pg-level,.pg-option):active{transform:scale(.97)}
+html body a{color:var(--v-accent-2);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--v-ease)}
+html body a:hover{background-size:100% 1px}
+html body :is(input,textarea,select){font-family:var(--v-sans);background-color:rgba(255,255,255,.03);border-radius:var(--v-r-sm);transition:border-color var(--v-dur-fast),box-shadow var(--v-dur-fast),background-color var(--v-dur-fast)}
+html body :is(input,textarea,select):hover{border-color:var(--v-line-hi)}
+html body :is(input,textarea,select):focus{background-color:rgba(255,255,255,.05);border-color:var(--v-accent);box-shadow:0 0 0 3px rgb(var(--v-glow)/.2)}
+html body ::placeholder{color:#7c7a92}
+html body :focus-visible{outline:2px solid var(--v-accent);outline-offset:3px;border-radius:6px}
+::selection{background:rgb(var(--v-glow)/.38);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--v-bg)}
+::-webkit-scrollbar-thumb{background:var(--v-line-hi);border-radius:99px;border:2px solid var(--v-bg)}::-webkit-scrollbar-thumb:hover{background:var(--v-accent)}
+
+/* ---- 5. Motion ---- */
+@keyframes v-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes v-page{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+@keyframes v-in{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes v-intro-out{to{opacity:0;visibility:hidden}}
+@keyframes v-glitch-a{0%,100%{clip-path:inset(0 0 100% 0);translate:0 0}20%{clip-path:inset(12% 0 62% 0);translate:-3px 0}45%{clip-path:inset(58% 0 12% 0);translate:3px 0}70%{clip-path:inset(30% 0 40% 0);translate:-2px 0}}
+@keyframes v-glitch-b{0%,100%{clip-path:inset(100% 0 0 0);translate:0 0}25%{clip-path:inset(66% 0 8% 0);translate:3px 0}55%{clip-path:inset(8% 0 70% 0);translate:-3px 0}80%{clip-path:inset(40% 0 30% 0);translate:2px 0}}
+@keyframes v-glow{0%,100%{box-shadow:0 0 0 0 rgb(var(--v-glow)/0)}50%{box-shadow:0 0 28px 0 rgb(var(--v-glow)/.25)}}
+
+/* page transition: JS adds .v-enter to the section that just became visible, then removes it */
+main>section.v-enter{animation:v-page var(--v-dur) var(--v-ease) backwards}
+.v-enter .pg-shell>*{animation:v-rise var(--v-dur) var(--v-ease) backwards}
+.v-enter .pg-shell>:nth-child(2){animation-delay:.07s}.v-enter .pg-shell>:nth-child(3){animation-delay:.14s}.v-enter .pg-shell>:nth-child(4){animation-delay:.21s}.v-enter .pg-shell>:nth-child(n+5){animation-delay:.28s}
+.v-enter #home h1,.v-enter #home>p{animation:v-rise var(--v-dur) var(--v-ease) backwards}
+.v-enter #home>p{animation-delay:.08s}
+
+/* scroll-reveal for dashboard cards where the browser supports scroll-driven animations */
+@supports (animation-timeline:view()){
+  @keyframes v-reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  html body:not(.v-x) main :is(.pnl,.report .pnl,.cases .card){animation:v-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+}
+
+/* gate entrance (starts when intro ends: html.v-ready) */
+@keyframes v-show{to{opacity:1}}
+html.v-intro-on:not(.v-ready) #gate :is(.gbrand,.gl h1,.typ,.mid,.cover-pills,.gauth,.cover-character){opacity:0;animation:v-show 0s 6.2s forwards}   /* failsafe if JS never runs */
+html.v-ready #gate :is(.gbrand,.gl h1,.typ,.mid,.cover-pills,.gauth,.cover-character){animation:v-in calc(.8s*var(--v-speed)) var(--v-ease) backwards}
+html.v-ready #gate .gl h1{animation-delay:.08s}html.v-ready #gate .typ{animation-delay:.16s}html.v-ready #gate .mid{animation-delay:.24s}
+html.v-ready #gate .cover-pills{animation-delay:.32s}html.v-ready #gate .cover-character{animation-delay:.2s}html.v-ready #gate .gauth{animation-delay:.18s}
+/* glitch on the one key headline */
+.gl h1[data-text]{position:relative}
+.gl h1[data-text]::before,.gl h1[data-text]::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;clip-path:inset(100% 0 0 0);-webkit-text-fill-color:currentColor}
+.gl h1[data-text]::before{color:var(--v-accent-2);mix-blend-mode:screen}
+.gl h1[data-text]::after{color:#7dd3fc;mix-blend-mode:screen}
+.gl h1.v-glitch::before{animation:v-glitch-a .7s steps(2) 1}
+.gl h1.v-glitch::after{animation:v-glitch-b .7s steps(2) 1}
+.gl h1[data-text]:hover::before{animation:v-glitch-a .7s steps(2) 1}.gl h1[data-text]:hover::after{animation:v-glitch-b .7s steps(2) 1}
+html body .cover-stats b{font-variant-numeric:tabular-nums}
+html body .gauth:focus-within{border-color:rgb(var(--v-glow)/.6)}
+
+/* intro loader */
+#v-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(700px 420px at 50% 40%,rgb(var(--v-glow)/.16),transparent 70%),var(--v-bg);color:var(--v-ink);
+  animation:v-intro-out .6s ease 6s forwards}                       /* failsafe: hides itself even if JS dies */
+#v-intro.out{animation:v-intro-out .55s var(--v-ease) forwards}
+.v-intro-in{display:grid;justify-items:center;gap:18px;width:min(320px,80vw)}
+.v-intro-in svg{width:56px;height:56px;color:var(--v-accent);filter:drop-shadow(0 0 18px rgb(var(--v-glow)/.55));animation:v-glow 2s ease-in-out infinite}
+.v-intro-name{font:800 1.5rem var(--v-sans);letter-spacing:-.03em}
+.v-intro-bar{width:100%;height:2px;background:var(--v-line);border-radius:99px;overflow:hidden}
+.v-intro-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--v-accent),var(--v-accent-2));transform-origin:left;transform:scaleX(0)}
+.v-intro-count{font:600 var(--v-fs-label) var(--v-mono);letter-spacing:.18em;color:var(--v-mute)}
+.v-intro-count b{color:var(--v-ink);font-variant-numeric:tabular-nums}
+#v-intro .v-skip{position:absolute;right:20px;top:20px;background:transparent;color:var(--v-mute);border:1px solid var(--v-line-hi);border-radius:99px;padding:8px 16px;font:600 var(--v-fs-label) var(--v-mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#v-intro .v-skip:hover{color:var(--v-ink);border-color:var(--v-accent)}
+html.v-intro-on body::after{content:"";position:fixed;inset:0;z-index:9998;background:var(--v-bg);animation:v-intro-out .1s ease 6.2s forwards}  /* no flash before JS runs */
+html.v-intro-on .motion-toggle{visibility:hidden}   /* app's Pause button must not float over the loader */
+/* progress bar + cursor glow */
+#v-progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:9995;pointer-events:none;background:linear-gradient(90deg,var(--v-accent),var(--v-accent-2));transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgb(var(--v-glow)/.7)}
+#v-cursor{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;z-index:9980;pointer-events:none;opacity:0;transition:opacity .4s;will-change:transform;
+  background:radial-gradient(closest-side,rgb(var(--v-glow)/.13),transparent)}
+#v-cursor.on{opacity:1}
+@media (hover:none),(pointer:coarse){#v-cursor{display:none}}
+
+/* ---- 6. Accessibility: reduced motion + the app's own pause toggle ---- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #v-intro,#v-cursor,#v-progress{display:none!important}
+  html.v-intro-on body::after{display:none}
+  main>section.v-enter,.v-enter *,html.v-ready #gate *,.gl h1[data-text]::before,.gl h1[data-text]::after{animation:none!important}
+  html body:not(.v-x) main :is(.pnl,.cases .card){animation:none!important}
+  html body :is(.card,.fcd,.um-tool,.pg-level,.pg-option):hover{transform:none!important}
+}
+html.motion-paused :is(#v-cursor,#v-progress){display:none}
+html.motion-paused :is(.v-enter,.v-enter *,.gl h1[data-text]::before,.gl h1[data-text]::after){animation:none!important}

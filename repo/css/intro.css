@@ -1,0 +1,9 @@
+#v-intro{background:radial-gradient(ellipse at center,#20102f 0%,#09050f 53%,#030205 100%);overflow:hidden;animation:v-intro-out .6s ease 6.5s forwards}
+#v-intro .s-stage{position:relative;width:min(72vw,360px);aspect-ratio:1;display:grid;place-items:center;animation:s-camera 4.5s ease-in-out both}
+#v-intro .s-stage svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 22px #9d52ff66)}
+#v-intro .s-ribbon{stroke-dasharray:1;stroke-dashoffset:1;animation:s-draw 2.15s cubic-bezier(.55,.02,.22,1) .15s forwards}
+#v-intro .s-shine{stroke-dasharray:1;stroke-dashoffset:1;animation:s-draw 2.15s cubic-bezier(.55,.02,.22,1) .23s forwards}
+#v-intro .s-title{position:absolute;top:84%;white-space:nowrap;font:700 clamp(13px,2vw,19px) system-ui;letter-spacing:.36em;color:#eee4ff;opacity:0;animation:s-title 1s ease 2.25s forwards}
+#v-intro .s-rays{position:absolute;inset:-100%;pointer-events:none;opacity:0;background:repeating-linear-gradient(90deg,transparent 0 4%,#9b59ff44 4.2%,transparent 4.7% 7%,#ed68ca33 7.2%,transparent 7.7% 11%);mask-image:radial-gradient(ellipse,#000,transparent 65%);animation:s-rays 1.2s ease-in 3.35s both}
+#v-intro .s-sound{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);background:#170d24;color:#d9c9f6;border:1px solid #604581;border-radius:99px;padding:9px 18px;cursor:pointer;font:13px system-ui}
+@keyframes s-draw{to{stroke-dashoffset:0}}@keyframes s-title{to{opacity:1;letter-spacing:.25em}}@keyframes s-camera{0%{transform:scale(.82)}65%{transform:scale(1)}84%{transform:scale(1.05);opacity:1}100%{transform:scale(3.8);opacity:0}}@keyframes s-rays{0%{opacity:0;transform:scaleX(.15)}40%{opacity:.8}100%{opacity:0;transform:scaleX(3)}}

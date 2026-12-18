@@ -1,0 +1,8 @@
+.dt-artwork{overflow:hidden}
+.dt-hand{clip-path:polygon(0.000% 87.719%,4.250% 87.500%,8.125% 83.772%,13.125% 80.482%,18.250% 76.754%,23.375% 73.684%,26.500% 73.026%,27.750% 67.982%,31.625% 61.842%,36.125% 56.579%,39.375% 54.386%,43.000% 54.167%,45.625% 51.316%,48.750% 48.684%,52.500% 46.272%,56.250% 44.518%,60.125% 43.421%,63.500% 43.202%,64.750% 44.079%,64.875% 46.053%,63.500% 48.246%,60.125% 50.658%,56.375% 53.509%,52.500% 56.798%,51.000% 58.991%,53.250% 61.184%,55.375% 64.035%,57.125% 68.860%,58.375% 73.904%,58.000% 76.754%,58.625% 78.947%,58.500% 82.237%,56.625% 84.430%,54.000% 86.404%,50.750% 87.500%,47.375% 88.816%,43.625% 89.912%,40.000% 90.789%,36.375% 90.570%,33.625% 89.035%,30.625% 92.105%,28.000% 96.053%,25.250% 100.000%,0.000% 100.000%);transform-origin:64.7% 45.5%;}
+.active .dt-hand{animation:connectedArmPress 1.55s cubic-bezier(.42,0,.2,1) both}
+@keyframes connectedArmPress{0%{transform:none}32%{transform:translate(-3.2%,4.2%) scale(1.035) rotate(-1deg)}56%,64%{transform:none}78%{transform:translate(-.7%,.8%) scale(1.008)}100%{transform:none}}
+.active .dt-contact,.active .dt-ripple,.active .dt-trails{animation-delay:.87s}
+.active .dt-ripple-second{animation-delay:1.03s}
+.active .dt-particles i{animation-delay:.87s}
+@media(prefers-reduced-motion:reduce){.active .dt-hand{animation:none!important}}
